@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Perbarui Agenda')
+
 @section('content')
 <div class="max-w-2xl mx-auto">
     <div class="mb-6">

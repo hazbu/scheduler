@@ -10,7 +10,6 @@ Aplikasi berbasis web untuk mengelola dan memantau agenda kegiatan organisasi. S
 1.  **Sistem Autentikasi**:
     *   Registrasi User (Staff & Kepala).
     *   Login Manual & Keamanan Password (Bcrypt).
-    *   Integrasi **JWT (JSON Web Token)** untuk kesiapan integrasi API.
 2.  **Manajemen Role (RBAC)**:
     *   **Staff**: Membuat, melihat, mengedit, dan menghapus (CRUD) agenda kegiatan miliknya.
     *   **Kepala**: Melihat seluruh daftar agenda dan melakukan konfirmasi kehadiran (Terima/Tolak).
@@ -23,10 +22,10 @@ Aplikasi berbasis web untuk mengelola dan memantau agenda kegiatan organisasi. S
 
 ## 🛠️ Teknologi yang Digunakan
 
--   **Framework**: Laravel 11+
--   **Database**: SQLite (Default) / MySQL
+-   **Framework**: Laravel 13
+-   **Database**: MySQL
 -   **Styling**: Tailwind CSS
--   **Auth**: Laravel Native Auth + JWT (php-open-source-saver/jwt-auth)
+-   **Auth**: Laravel Native Auth
 -   **Icons**: Heroicons (SVG)
 
 ## 📋 Persyaratan Sistem
@@ -70,8 +69,8 @@ Gunakan akun berikut untuk masuk ke sistem setelah menjalankan perintah `seed`:
 
 | Role | Email | Password | Hak Akses |
 | :--- | :--- | :--- | :--- |
-| **Staff** | `staff@example.com` | `password` | CRUD Agenda |
-| **Kepala** | `kepala@example.com` | `password` | Konfirmasi Agenda |
+| **Staff** | `staff@gmail.com` | `password` | CRUD Agenda |
+| **Kepala** | `kepala@gmail.com` | `password` | Konfirmasi Agenda |
 
 ---
 *Dibuat untuk keperluan sertifikasi kompetensi Junior Web Developer.*

@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Daftar Akun Baru')
+
 @section('content')
 <div class="flex flex-col items-center justify-center min-h-[70vh]">
     <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-gray-100 p-10 transition-all hover:shadow-2xl">
