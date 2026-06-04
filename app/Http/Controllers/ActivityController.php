@@ -80,7 +80,7 @@ class ActivityController extends Controller
         }
 
         $request->validate([
-            'kepala_status' => 'required|in:accepted,rejected',
+            'kepala_status' => 'required|in:accepted,rejected,pending',
         ]);
 
         $activity->update([
