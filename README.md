@@ -1,58 +1,77 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Manajemen Penjadwalan Kegiatan (Scheduler)
+**Uji Kompetensi BNSP - Junior Web Developer**
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi berbasis web untuk mengelola dan memantau agenda kegiatan organisasi. Sistem ini dirancang untuk memfasilitasi Staff dalam mengajukan agenda dan Kepala untuk mengonfirmasi kehadiran.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1.  **Sistem Autentikasi**:
+    *   Registrasi User (Staff & Kepala).
+    *   Login Manual & Keamanan Password (Bcrypt).
+    *   Integrasi **JWT (JSON Web Token)** untuk kesiapan integrasi API.
+2.  **Manajemen Role (RBAC)**:
+    *   **Staff**: Membuat, melihat, mengedit, dan menghapus (CRUD) agenda kegiatan miliknya.
+    *   **Kepala**: Melihat seluruh daftar agenda dan melakukan konfirmasi kehadiran (Terima/Tolak).
+3.  **Manajemen Kegiatan (CRUD)**:
+    *   Input Nama Kegiatan, Deskripsi, Tanggal, Jam Mulai, dan Jam Selesai.
+    *   Tracking status progres kegiatan (Pending, Ongoing, Completed, Canceled).
+4.  **UI Modern**:
+    *   Menggunakan **Tailwind CSS v4** untuk tampilan responsif dan profesional.
+    *   Komponen kartu (cards) dan tabel modern.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🛠️ Teknologi yang Digunakan
 
-## Learning Laravel
+-   **Framework**: Laravel 11+
+-   **Database**: SQLite (Default) / MySQL
+-   **Styling**: Tailwind CSS
+-   **Auth**: Laravel Native Auth + JWT (php-open-source-saver/jwt-auth)
+-   **Icons**: Heroicons (SVG)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 📋 Persyaratan Sistem
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+-   PHP >= 8.3
+-   Composer
+-   Node.js & NPM
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## ⚙️ Instalasi
 
-## Agentic Development
+1.  **Clone repositori atau extract file project.**
+2.  **Install dependensi PHP**:
+    ```bash
+    composer install
+    ```
+3.  **Install dependensi Frontend**:
+    ```bash
+    npm install && npm run build
+    ```
+4.  **Salin file environment**:
+    ```bash
+    cp .env.example .env
+    ```
+5.  **Generate app key & JWT secret**:
+    ```bash
+    php artisan key:generate
+    php artisan jwt:secret
+    ```
+6.  **Setup Database & Seed**:
+    ```bash
+    php artisan migrate:fresh --seed
+    ```
+7.  **Jalankan Server**:
+    ```bash
+    php artisan serve
+    ```
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 🔐 Akun Uji Coba
 
-```bash
-composer require laravel/boost --dev
+Gunakan akun berikut untuk masuk ke sistem setelah menjalankan perintah `seed`:
 
-php artisan boost:install
-```
+| Role | Email | Password | Hak Akses |
+| :--- | :--- | :--- | :--- |
+| **Staff** | `staff@example.com` | `password` | CRUD Agenda |
+| **Kepala** | `kepala@example.com` | `password` | Konfirmasi Agenda |
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+*Dibuat untuk keperluan sertifikasi kompetensi Junior Web Developer.*
